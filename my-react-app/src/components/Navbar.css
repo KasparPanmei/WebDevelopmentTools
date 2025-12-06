@@ -1,0 +1,165 @@
+.navbar {
+  background: #111;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  position: sticky;
+  top: 0;
+}
+
+.logo img {
+  width: 50px;
+  border-radius: 50%;
+}
+
+.menu-icon {
+  display: none;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+}
+
+.nav-links li {
+  position: relative;
+}
+
+.dropdown-content .more-links
+{
+  text-decoration: none;
+}
+
+.dropdown-toggle:hover, .dropdown-content .more-links:hover
+{
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: white;
+}
+/* Make button relative so the dropdown positions itself relative to it */
+.dropdown-toggle {
+  position: relative;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Dropdown content positioned absolutely relative to the button */
+.dropdown-content {
+  display: none;
+  flex-direction: column;
+  position: absolute;
+  top: 100%; /* directly below the button */
+  left: 0;
+  background: #111;
+  border-radius: 6px;
+  list-style: none;
+  padding: 10px;
+  min-width: 180px;
+  z-index: 100;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: all 0.3s ease;
+}
+
+/* Show dropdown on hover of button or dropdown content */
+@media (min-width: 769px) {
+  .dropdown-toggle:hover + .dropdown-content,
+  .dropdown-content:hover {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+.dropdown-content li {
+  margin: 5px 0;
+}
+
+.dropdown-content a {
+  color: white;
+  text-decoration: none;
+}
+
+.dropdown-content a:hover {
+  text-decoration: underline;
+}
+
+
+
+/* For active (mobile click) */
+.dropdown.open .dropdown-content.show {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Cart & Search */
+.cart_Search {
+  display: flex;
+  gap: 15px;
+  font-size: 18px;
+}
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 768.98px) {
+  .menu-icon {
+    display: block;
+    background-color: #111 !important;
+    color: white;
+  }
+  .dropdown-toggle
+  {
+    font-size: 20px;
+  }
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 60px;
+    right: 0;
+    width: 70%;
+    height: inherit;
+    background: #111;
+    padding: 20px;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .dropdown-content {
+    position: static;
+    gap: 10px;
+    background: #646464;
+    border-radius: 4px;
+    margin-top: 5px;
+    transform: translateY(0);
+    opacity: 1;
+    font-size: 13px;
+    line-height: 40px;
+  }
+  .cart_Search
+  {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 35%;
+    right: 20%;
+  }
+}
